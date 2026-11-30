@@ -1,3 +1,4 @@
+
 # Step 1: Import libraries
 from qiskit import QuantumCircuit, transpile
 from qiskit_aer import AerSimulator
@@ -8,7 +9,6 @@ import matplotlib.pyplot as plt
 # Step 2: Create a quantum circuit
 circuit = QuantumCircuit(2, 2)
 
-# Apply quantum gates
 circuit.h(0)
 circuit.cx(0, 1)
 
@@ -34,6 +34,8 @@ ideal_counts = ideal_result.get_counts()
 print("\nIdeal Simulation Results:")
 print(ideal_counts)
 
+
+# Step 4: Create a noise model
 noise_model = NoiseModel()
 
 error_1 = depolarizing_error(0.05, 1)
@@ -43,6 +45,8 @@ error_2 = depolarizing_error(0.05, 2)
 noise_model.add_all_qubit_quantum_error(error_1, ["h"])
 noise_model.add_all_qubit_quantum_error(error_2, ["cx"])
 
+
+# Step 5: Create readout error
 readout_error = ReadoutError([
     [0.95, 0.05],
     [0.05, 0.95]
@@ -67,7 +71,9 @@ noisy_counts = noisy_result.get_counts()
 print("\nNoisy Simulation Results:")
 print(noisy_counts)
 
+
 # Step 7: Compare the results using a graph
+
 outcomes = ["00", "01", "10", "11"]
 
 ideal_values = [
